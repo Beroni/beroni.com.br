@@ -19,7 +19,7 @@ const localeEntries = Object.entries(locales) as [Locale, (typeof locales)[Local
 
 <header class="site-header">
   <div class="container site-header__inner">
-    <a class="wordmark" href={localizePath('/', locale)}>{site.name}</a>
+    <a class="wordmark" href={localizePath('/', locale)}>{site.displayName}</a>
     <div class="site-header__nav">
       <nav aria-label={text.a11y.mainNav}>
         <ul class="nav-list">

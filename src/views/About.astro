@@ -14,7 +14,7 @@ const contactUrl = socials.find((s) => s.icon === 'email')?.url || socials[0]?.u
 <Base locale={locale} route="/about/" title={`${text.title} | ${site.name}`} description={text.metaDescription}>
   <div class="container container--narrow about">
     <header class="about__header">
-      <h1 class="about__name">{site.name}</h1>
+      <h1 class="about__name">{site.displayName}</h1>
       <p class="about__subtitle">{text.subtitle}</p>
     </header>
 
