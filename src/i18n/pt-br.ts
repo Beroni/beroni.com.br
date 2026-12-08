@@ -19,6 +19,7 @@ export const ptBr: Dictionary = {
 
   home: {
     title: 'Início',
+    metaTitle: 'Beroni Magalhães | Blockchain Developer na Klever',
     avatarAlt: 'Ilustração em aquarela de Beroni Magalhães',
     greeting: 'Olá, eu sou',
     intro:
@@ -28,6 +29,8 @@ export const ptBr: Dictionary = {
   },
 
   about: {
+    metaDescription:
+      'A trajetória de Beroni Magalhães, da UNIFOR a Líder Técnico e Blockchain Developer na Klever: stack, experiência e história.',
     title: 'Sobre',
     subtitle: 'Minha trajetória, o que eu uso no dia a dia e para onde quero ir.',
     whoTitle: 'Quem sou eu',
@@ -57,6 +60,8 @@ export const ptBr: Dictionary = {
   },
 
   projects: {
+    metaDescription:
+      'bazel e contribuições open source no klever-go, por Beroni Magalhães.',
     title: 'Projetos',
     intro: 'Coisas que construí por conta própria e projetos open source em que contribuo.',
     personalTitle: 'Projetos pessoais',

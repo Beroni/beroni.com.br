@@ -22,7 +22,7 @@ npm run preview  # serve o build localmente
 
 ```bash
 npx wrangler login   # apenas na primeira vez
-npm run deploy       # build e publicação
+npm run deploy       # build, checagem de texto provisório e publicação
 ```
 
 `wrangler.jsonc` serve `dist/` como arquivos estáticos e usa `404.html` para rotas inexistentes.

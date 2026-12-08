@@ -28,7 +28,7 @@ const person = {
 };
 ---
 
-<Base locale={locale} route="/">
+<Base locale={locale} route="/" title={text.metaTitle}>
   <script type="application/ld+json" is:inline set:html={JSON.stringify(person)} />
   <div class="container hero">
     <div class="hero__text">

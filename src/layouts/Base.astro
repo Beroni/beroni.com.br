@@ -10,15 +10,16 @@ import { locales, localizePath, t, defaultLocale, type Locale, type Route } from
 interface Props {
   locale: Locale;
   route: Route;
-  /** Título da página; o nome do site é adicionado depois. */
+  /** <title> completo; sem ele, usa o nome do site. */
   title?: string;
+  description?: string;
   /** Tira a página dos buscadores e omite canonical, hreflang e og:url. */
   noindex?: boolean;
 }
 
-const { locale, route, title, noindex = false } = Astro.props;
+const { locale, route, noindex = false } = Astro.props;
 const text = t(locale);
-const pageTitle = title ? `${title} | ${site.name}` : site.name;
+const { title: pageTitle = site.name, description = text.meta.description } = Astro.props;
 const localeCodes = Object.keys(locales) as Locale[];
 const canonical = new URL(localizePath(route, locale), Astro.site);
 const ogImage = new URL(`/og-${locale}.png`, Astro.site);
@@ -36,7 +37,7 @@ const ogLocales: Record<Locale, string> = { en: 'en_US', 'pt-br': 'pt_BR' };
     {[bodyFont, displayFont].map((href) => (
       <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
     ))}
-    <meta name="description" content={text.meta.description} />
+    <meta name="description" content={description} />
     {noindex ? (
       <meta name="robots" content="noindex" />
     ) : (
@@ -51,7 +52,7 @@ const ogLocales: Record<Locale, string> = { en: 'en_US', 'pt-br': 'pt_BR' };
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:title" content={pageTitle} />
-    <meta property="og:description" content={text.meta.description} />
+    <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     {!noindex && <meta property="og:url" content={canonical} />}
     <meta property="og:site_name" content={site.name} />
