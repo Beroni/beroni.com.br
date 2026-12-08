@@ -14,7 +14,7 @@ npm run preview  # serve o build localmente
 ## Estrutura
 
 - `src/i18n/en.ts` e `src/i18n/pt-br.ts`: textos, com as mesmas chaves.
-- `src/data/projects.ts`: projetos e contribuições. Imagens ficam em `public/projects/`.
+- `src/data/projects.ts`: projetos e contribuições. Imagens: veja `src/assets/projects/README.md`.
 - `src/config.ts`: nome e redes sociais.
 - `src/styles/theme.css`: cores, fonte e medidas.
 

@@ -1,5 +1,5 @@
 /**
- * Imagens ficam em public/projects/ (`image: '/projects/arquivo.png'`).
+ * Para pôr uma imagem num projeto, veja src/assets/projects/README.md.
  * `imageAlt` descreve o que aparece na imagem.
  */
 
@@ -8,7 +8,6 @@ type Localized = { en: string; 'pt-br': string };
 export type PersonalProject = {
   name: string;
   description: Localized;
-  image?: string;
   imageAlt?: Localized;
   tags: string[];
   url: string;
