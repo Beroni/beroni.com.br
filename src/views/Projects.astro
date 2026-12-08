@@ -1,8 +1,10 @@
 ---
+import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { site } from '../config';
 import { personalProjects, ossContributions } from '../data/projects';
+import { projectImage } from '../data/project-images';
 import { t, type Locale } from '../i18n';
 
 interface Props {
@@ -24,19 +26,23 @@ const text = t(locale).projects;
       <p class="group__intro">{text.personalIntro}</p>
     </div>
     <ul class="entries">
-      {personalProjects.map((p) => (
+      {personalProjects.map((p) => {
+        const image = projectImage(p);
+        return (
         <li class="entry">
           <h3 class="entry__name">{p.name}</h3>
           <div class="entry__body">
-            {p.image && (
-              <img
-                class="entry__media"
-                src={p.image}
-                alt={p.imageAlt?.[locale] ?? ''}
-                width="640"
-                height="400"
+            {image && (
+              <Picture
+                src={image}
+                alt={p.imageAlt![locale]}
+                formats={['avif']}
+                fallbackFormat="webp"
+                widths={[360, 570, 720, 1140]}
+                sizes="(max-width: 48rem) calc(100vw - 2.5rem), 570px"
                 loading="lazy"
                 decoding="async"
+                class="entry__media"
               />
             )}
             <p class="entry__text">{p.description[locale]}</p>
@@ -49,7 +55,8 @@ const text = t(locale).projects;
             </a>
           </div>
         </li>
-      ))}
+        );
+      })}
     </ul>
   </section>
 
@@ -136,6 +143,10 @@ const text = t(locale).projects;
     color: var(--color-text-muted);
   }
 
+  .entry__body picture {
+    align-self: stretch;
+  }
+
   .entry__body {
     display: flex;
     flex-direction: column;
@@ -144,10 +155,14 @@ const text = t(locale).projects;
     max-width: var(--measure);
   }
 
-  .entry__media {
+  /* A linha fina separa prints de fundo branco do papel */
+  .entry__body :global(.entry__media) {
     width: 100%;
+    height: auto;
     aspect-ratio: 16 / 10;
     object-fit: cover;
+    object-position: top;
+    border: 1px solid var(--color-border);
     border-radius: var(--radius-media);
   }
 
