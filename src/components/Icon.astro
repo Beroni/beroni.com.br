@@ -1,0 +1,18 @@
+---
+/** Ícones de ação, desenho no estilo Lucide (ISC). */
+interface Props {
+  name: 'arrow-up-right' | 'git-pull-request';
+}
+const { name } = Astro.props;
+---
+
+<svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  {name === 'arrow-up-right' && <path d="M7 7h10v10M7 17 17 7" />}
+  {name === 'git-pull-request' && (
+    <>
+      <circle cx="18" cy="18" r="3" />
+      <circle cx="6" cy="6" r="3" />
+      <path d="M13 6h3a2 2 0 0 1 2 2v7M6 9v12" />
+    </>
+  )}
+</svg>

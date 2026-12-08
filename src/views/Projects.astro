@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
 import { personalProjects, ossContributions } from '../data/projects';
 import { t, type Locale } from '../i18n';
 
@@ -11,120 +12,217 @@ const text = t(locale).projects;
 ---
 
 <Base locale={locale} route="/projects" title={text.title}>
-  <div class="container page">
-    <header class="page-header">
-      <h1 class="page-title">{text.title}</h1>
-      <p class="lead">{text.intro}</p>
-    </header>
+  <header class="container page-header">
+    <h1 class="page-title">{text.title}</h1>
+    <p class="lead">{text.intro}</p>
+  </header>
 
-    <section class="section" aria-labelledby="personal">
-      <div class="section-head">
-        <h2 id="personal" class="section-title">{text.personalTitle}</h2>
-        <p class="card__text">{text.personalIntro}</p>
-      </div>
-      <ul class="card-grid">
-        {personalProjects.map((p) => (
-          <li>
-            <article class="card">
-              {p.image && (
-                <div class="project__media">
-                  <img
-                    src={p.image}
-                    alt={p.imageAlt?.[locale] ?? ''}
-                    width="640"
-                    height="400"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-              )}
-              <div class="card__body">
-                <h3 class="card__title">{p.name}</h3>
-                <p class="card__text">{p.description[locale]}</p>
-                <ul class="tags">
-                  {p.tags.map((tag) => <li>{tag}</li>)}
-                </ul>
-                <a class="card__link" href={p.url}>
-                  {text.viewProject}<span class="sr-only">: {p.name}</span>&nbsp;<span aria-hidden="true">→</span>
-                </a>
-              </div>
-            </article>
-          </li>
-        ))}
-      </ul>
-    </section>
+  <section class="container group" aria-labelledby="personal">
+    <div class="group__head">
+      <h2 id="personal" class="group__title">{text.personalTitle}</h2>
+      <p class="group__intro">{text.personalIntro}</p>
+    </div>
+    <ul class="entries">
+      {personalProjects.map((p) => (
+        <li class="entry">
+          <h3 class="entry__name">{p.name}</h3>
+          <div class="entry__body">
+            {p.image && (
+              <img
+                class="entry__media"
+                src={p.image}
+                alt={p.imageAlt?.[locale] ?? ''}
+                width="640"
+                height="400"
+                loading="lazy"
+                decoding="async"
+              />
+            )}
+            <p class="entry__text">{p.description[locale]}</p>
+            <ul class="tags">
+              {p.tags.map((tag) => <li>{tag}</li>)}
+            </ul>
+            <a class="action" href={p.url}>
+              <span>{text.viewProject}</span><span class="sr-only">: {p.name}</span>
+              <Icon name="arrow-up-right" />
+            </a>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
 
-    <section class="section" aria-labelledby="oss">
-      <div class="section-head">
-        <h2 id="oss" class="section-title">{text.ossTitle}</h2>
-        <p class="card__text">{text.ossIntro}</p>
-      </div>
-      <ul class="card-grid card-grid--wide">
-        {ossContributions.map((c) => (
-          <li>
-            <article class="card">
-              <div class="card__body">
-                <div class="oss__head">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
-                    <path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3Z" />
-                  </svg>
-                  <h3 class="oss__repo">{c.repo}</h3>
-                </div>
-                <p class="card__text">{c.description[locale]}</p>
-                <p class="oss__meta">{text.prsMerged(c.mergedPrs)} · {c.language}</p>
-                <a class="card__link" href={c.url}>
-                  {text.viewContributions}<span class="sr-only">: {c.repo}</span>&nbsp;<span aria-hidden="true">→</span>
-                </a>
-              </div>
-            </article>
+  <section class="container group" aria-labelledby="oss">
+    <div class="group__head">
+      <h2 id="oss" class="group__title">{text.ossTitle}</h2>
+      <p class="group__intro">{text.ossIntro}</p>
+    </div>
+    <ul class="entries">
+      {ossContributions.map((c) => {
+        const [owner, name] = c.repo.split('/');
+        return (
+          <li class="entry">
+            <h3 class="entry__name"><span class="entry__owner">{owner}/</span>{name}</h3>
+            <div class="entry__body">
+              <p class="entry__text">{c.description[locale]}</p>
+              <p class="entry__meta">
+                <span class="stat"><Icon name="git-pull-request" />{text.prsMerged(c.mergedPrs)}</span>
+                <span>{c.language}</span>
+              </p>
+              <a class="action" href={c.url}>
+                <span>{text.viewContributions}</span><span class="sr-only">: {c.repo}</span>
+                <Icon name="arrow-up-right" />
+              </a>
+            </div>
           </li>
-        ))}
-      </ul>
-    </section>
-  </div>
+        );
+      })}
+    </ul>
+  </section>
 </Base>
 
 <style>
-  .page-header {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
+  .group {
+    padding-bottom: var(--space-8);
   }
 
-  .section-head {
-    display: flex;
-    flex-direction: column;
-    gap: 0.375rem;
+  .group__head,
+  .entry {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-4) var(--space-6);
   }
 
-  .project__media {
-    aspect-ratio: 16 / 10;
-    background: var(--color-surface-2);
-    border-bottom: 1px solid var(--color-border);
+  .group__head {
+    align-items: baseline;
+    row-gap: var(--space-2);
+    padding-bottom: var(--space-4);
   }
 
-  .project__media img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+  .group__title {
+    font-size: var(--step-3);
   }
 
-  .oss__head {
-    display: flex;
-    align-items: center;
-    gap: 0.625rem;
+  .group__intro {
     color: var(--color-text-muted);
   }
 
-  .oss__repo {
-    font-size: 1.125rem;
-    font-weight: 600;
-    color: var(--color-text);
+  .entries,
+  .tags {
+    list-style: none;
+    padding: 0;
+  }
+
+  .entry {
+    padding-block: var(--space-6);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .entry:last-child {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .entry__name {
+    font-size: var(--step-4);
+    line-height: 1.05;
     overflow-wrap: anywhere;
   }
 
-  .oss__meta {
-    font-size: 0.8125rem;
+  .entry__owner {
+    display: block;
+    font-size: var(--step-1);
+    letter-spacing: 0;
+    color: var(--color-text-muted);
+  }
+
+  .entry__body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+    max-width: var(--measure);
+  }
+
+  .entry__media {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: var(--radius-media);
+  }
+
+  .entry__text {
+    font-size: var(--step-1);
+    line-height: 1.55;
     color: var(--color-text-soft);
+  }
+
+  .tags,
+  .entry__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--step--1);
+  }
+
+  .tags li {
+    padding: 0.125rem var(--space-2);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-tag);
+    color: var(--color-text-soft);
+  }
+
+  .entry__meta {
+    column-gap: var(--space-4);
+    color: var(--color-text-muted);
+  }
+
+  .stat {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-text-soft);
+  }
+
+  .action {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 2.75rem;
+    font-weight: 550;
+    text-decoration: none;
+  }
+
+  .action span:not(.sr-only) {
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 0.3em;
+    transition: text-decoration-color 150ms var(--ease);
+  }
+
+  .action:hover span:not(.sr-only) {
+    text-decoration-color: currentColor;
+  }
+
+  /* O ícone vem de outro componente, fora do escopo deste estilo */
+  .action :global(.icon) {
+    transition: transform 150ms var(--ease);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .action:hover :global(.icon) {
+      transform: translate(2px, -2px);
+    }
+  }
+
+  @media (max-width: 48rem) {
+    .group__head,
+    .entry {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .entry {
+      padding-block: var(--space-5);
+    }
   }
 </style>

@@ -7,8 +7,6 @@
 
   /* Fundo e superfícies */
   --color-bg: #121214;
-  --color-surface: #18181b;
-  --color-surface-2: #1c1c1f;
   --color-border: #27272a;
   --color-border-strong: #3f3f46;
 
@@ -17,21 +15,50 @@
   --color-text-soft: #d4d4d8;   /* parágrafos (12,7:1) */
   --color-text-muted: #a1a1aa;  /* texto de apoio (7,3:1) */
 
-  /* Cor secundária (botão principal, sublinhado do menu) */
-  --color-accent: #8257e5;
-  --color-on-accent: #ffffff;    /* texto sobre a cor secundária (4,7:1) */
-  /* Versão clara da secundária, para links em texto (6,9:1) */
-  --color-accent-text: #a78bfa;
-  /* Contorno de foco do teclado */
-  --color-focus: #a78bfa;
+  /* Acento (Jade): só em elementos interativos */
+  --color-accent: #2b7a5f;        /* botão: branco 5,18:1, contra o fundo 3,61:1 */
+  --color-accent-hover: #236650;  /* branco 6,80:1 */
+  --color-on-accent: #ffffff;
+  --color-accent-text: #6cc4a1;   /* links: 8,95:1 */
+  --color-focus: #6cc4a1;
 
   /* Tipografia */
   --font-sans: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', var(--font-sans);
+  --display-weight: 650;
+  --display-stretch: 92%;
+  --display-tracking: -0.025em;
+
+  /* Escala de 8 degraus; títulos fluidos entre 390 e 1440px */
+  --step--1: 0.8125rem;
+  --step-0: 1rem;
+  --step-1: 1.1875rem;
+  --step-2: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --step-3: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  --step-4: clamp(1.875rem, 1.4rem + 2vw, 2.75rem);
+  --step-5: clamp(2.5rem, 1.75rem + 3.2vw, 4rem);
+  --step-6: clamp(3rem, 1.9rem + 4.8vw, 5.5rem);
+
+  /* Espaço (base 4px) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  /* Raios por função */
+  --radius-control: 6px; /* botões */
+  --radius-tag: 4px;     /* tags e foco */
+  --radius-media: 8px;   /* imagens de projeto */
 
   /* Medidas */
-  --container: 60rem;      /* largura máxima do conteúdo (960px) */
-  --container-narrow: 45rem; /* largura da página Sobre (720px) */
-  --gutter: clamp(1.25rem, 5vw, 2rem);
-  --radius: 1rem;
-  --radius-pill: 999px;
+  --container: 68rem;
+  --container-narrow: 45rem;
+  --gutter: clamp(1.25rem, 5vw, 2.5rem);
+  --measure: 65ch;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
 }
