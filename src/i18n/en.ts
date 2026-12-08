@@ -17,6 +17,7 @@ export const en = {
 
   home: {
     title: 'Home',
+    avatarAlt: 'Watercolor illustration of Beroni Magalhães',
     greeting: 'Hi, I’m',
     intro:
       'Blockchain Developer & Senior Software Engineer from Fortaleza, Brazil. I work on the Klever Blockchain, building smart contracts, SDKs and the products that connect blockchain infrastructure to real users.',
