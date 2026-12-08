@@ -17,11 +17,12 @@ export function t(locale: Locale) {
 }
 
 /** Rotas do site, sem idioma. */
-export type Route = '/' | '/about' | '/projects';
+export type Route = '/' | '/about/' | '/projects/';
 
-/** Monta a URL de uma rota no idioma pedido: ('/about', 'pt-br') -> '/pt-br/about'. */
+/**
+ * Monta a URL de uma rota no idioma pedido: ('/about/', 'pt-br') -> '/pt-br/about/'.
+ * Sempre com barra final, que é o formato servido pela Cloudflare.
+ */
 export function localizePath(route: Route, locale: Locale): string {
-  const prefix = locales[locale].prefix;
-  if (route === '/') return prefix ? `${prefix}/` : '/';
-  return `${prefix}${route}`;
+  return `${locales[locale].prefix}${route}`;
 }

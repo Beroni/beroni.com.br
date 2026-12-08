@@ -6,7 +6,7 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   // Base das URLs absolutas: sitemap, canonical, hreflang e Open Graph.
   site: 'https://beroni.com.br',
-  trailingSlash: 'ignore',
+  trailingSlash: 'always',
   build: { format: 'directory' },
   integrations: [
     sitemap({
