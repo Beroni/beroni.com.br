@@ -10,13 +10,17 @@ interface Props {
   route: Route;
   /** Título da página; o nome do site é adicionado depois. */
   title?: string;
+  /** Tira a página dos buscadores e omite canonical, hreflang e og:url. */
+  noindex?: boolean;
 }
 
-const { locale, route, title } = Astro.props;
+const { locale, route, title, noindex = false } = Astro.props;
 const text = t(locale);
 const pageTitle = title ? `${title} | ${site.name}` : site.name;
 const localeCodes = Object.keys(locales) as Locale[];
 const canonical = new URL(localizePath(route, locale), Astro.site);
+const ogImage = new URL(`/og-${locale}.png`, Astro.site);
+const ogLocales: Record<Locale, string> = { en: 'en_US', 'pt-br': 'pt_BR' };
 ---
 
 <!doctype html>
@@ -28,16 +32,33 @@ const canonical = new URL(localizePath(route, locale), Astro.site);
     <meta name="theme-color" content="#121214" />
     <title>{pageTitle}</title>
     <meta name="description" content={text.meta.description} />
-    <link rel="canonical" href={canonical} />
-    {localeCodes.map((code) => (
-      <link rel="alternate" hreflang={locales[code].htmlLang} href={new URL(localizePath(route, code), Astro.site)} />
-    ))}
-    <link rel="alternate" hreflang="x-default" href={new URL(localizePath(route, defaultLocale), Astro.site)} />
+    {noindex ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <>
+        <link rel="canonical" href={canonical} />
+        {localeCodes.map((code) => (
+          <link rel="alternate" hreflang={locales[code].htmlLang} href={new URL(localizePath(route, code), Astro.site)} />
+        ))}
+        <link rel="alternate" hreflang="x-default" href={new URL(localizePath(route, defaultLocale), Astro.site)} />
+      </>
+    )}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={text.meta.description} />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={canonical} />
+    {!noindex && <meta property="og:url" content={canonical} />}
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content={ogLocales[locale]} />
+    {localeCodes.filter((code) => code !== locale).map((code) => (
+      <meta property="og:locale:alternate" content={ogLocales[code]} />
+    ))}
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={text.meta.ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
     <a class="skip-link" href="#content">{text.a11y.skipToContent}</a>
