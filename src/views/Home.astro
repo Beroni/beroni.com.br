@@ -1,4 +1,6 @@
 ---
+import { Picture } from 'astro:assets';
+import avatar from '../assets/avatar.jpg';
 import Base from '../layouts/Base.astro';
 import { site, socials } from '../config';
 import { localizePath, t, type Locale } from '../i18n';
@@ -29,19 +31,45 @@ const person = {
 <Base locale={locale} route="/">
   <script type="application/ld+json" is:inline set:html={JSON.stringify(person)} />
   <div class="container hero">
-    <p class="hero__greeting">{text.greeting}</p>
-    <h1 class="hero__name">{site.name}</h1>
-    <p class="hero__intro">{text.intro}</p>
-    <div class="hero__actions">
-      <a class="btn btn--primary" href={localizePath('/projects', locale)}>{text.ctaProjects}</a>
-      <a class="btn btn--quiet" href={localizePath('/about', locale)}>{text.ctaAbout}</a>
+    <div class="hero__text">
+      <p class="hero__greeting">{text.greeting}</p>
+      <h1 class="hero__name">{site.name}</h1>
+      <p class="hero__intro">{text.intro}</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href={localizePath('/projects', locale)}>{text.ctaProjects}</a>
+        <a class="btn btn--quiet" href={localizePath('/about', locale)}>{text.ctaAbout}</a>
+      </div>
     </div>
+    <Picture
+      src={avatar}
+      alt={text.avatarAlt}
+      formats={['avif', 'webp']}
+      widths={[160, 320, 480, 704, 900]}
+      sizes="(max-width: 48rem) 160px, 352px"
+      loading="eager"
+      fetchpriority="high"
+      pictureAttributes={{ class: 'hero__avatar' }}
+    />
   </div>
 </Base>
 
 <style>
   .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+    align-items: center;
+    gap: var(--space-7);
     padding-block: var(--space-9) var(--space-8);
+  }
+
+  /* Recorte da cabeça ao peito; o papel branco fica, como uma gravura. */
+  .hero :global(.hero__avatar img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 50% 20%;
+    border-radius: var(--radius-media);
   }
 
   .hero__greeting {
@@ -72,7 +100,14 @@ const person = {
 
   @media (max-width: 48rem) {
     .hero {
-      padding-block: var(--space-7);
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-5);
+      padding-block: var(--space-6) var(--space-7);
+    }
+
+    .hero :global(.hero__avatar) {
+      order: -1;
+      width: 10rem;
     }
   }
 </style>

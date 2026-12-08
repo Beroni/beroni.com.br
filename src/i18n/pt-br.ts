@@ -19,6 +19,7 @@ export const ptBr: Dictionary = {
 
   home: {
     title: 'Início',
+    avatarAlt: 'Ilustração em aquarela de Beroni Magalhães',
     greeting: 'Olá, eu sou',
     intro:
       'Blockchain Developer e Senior Software Engineer em Fortaleza. Trabalho na Klever Blockchain, construindo smart contracts, SDKs e produtos que conectam a infraestrutura blockchain a usuários reais.',
