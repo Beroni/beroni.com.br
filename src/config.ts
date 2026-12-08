@@ -15,5 +15,6 @@ export const site = {
 export const socials: { label: string; icon: 'x' | 'linkedin' | 'github' | 'email'; url: string }[] = [
   { label: 'LinkedIn', icon: 'linkedin', url: 'https://www.linkedin.com/in/beroni/' },
   { label: 'GitHub', icon: 'github', url: 'https://github.com/Beroni' },
+  { label: 'X', icon: 'x', url: 'https://x.com/beronij' },
   { label: 'Email', icon: 'email', url: 'mailto:beronimagalhaes@gmail.com' },
 ];
