@@ -45,7 +45,7 @@ const visibleSocials = socials.filter((s) => s.url);
   }
 
   .site-footer__copy {
-    font-size: 0.875rem;
+    font-size: var(--step--1);
     color: var(--color-text-muted);
   }
 
@@ -64,8 +64,8 @@ const visibleSocials = socials.filter((s) => s.url);
     width: 2.75rem;
     height: 2.75rem;
     color: var(--color-text-muted);
-    border-radius: 0.5rem;
-    transition: color 0.15s;
+    border-radius: var(--radius-control);
+    transition: color 150ms var(--ease);
   }
 
   .socials__link:hover {

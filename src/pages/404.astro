@@ -7,10 +7,16 @@ const pt = t('pt-br').notFound;
 ---
 
 <Base locale="en" route="/" title={en.title}>
-  <div class="container page">
+  <div class="container page-header">
     <h1 class="page-title">{en.title}</h1>
     <p class="lead">{en.text}</p>
     <p lang="pt-BR" class="lead">{pt.text}</p>
-    <p><a class="btn btn--primary" href="/">{en.back}</a></p>
+    <p class="back"><a class="btn btn--primary" href="/">{en.back}</a></p>
   </div>
 </Base>
+
+<style>
+  .back {
+    margin-top: var(--space-6);
+  }
+</style>
