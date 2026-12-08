@@ -1,0 +1,4 @@
+# Arquivos em /_astro têm hash no nome: o navegador não precisa revalidar.
+# Sem isto, cada navegação revalida as fontes e pisca a fonte reserva.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
