@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site } from '../config';
+import { site, socials } from '../config';
 import { localizePath, t, type Locale } from '../i18n';
 
 interface Props {
@@ -8,9 +8,26 @@ interface Props {
 }
 const { locale } = Astro.props;
 const text = t(locale).home;
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  url: Astro.site?.href,
+  jobTitle: 'Blockchain Developer',
+  worksFor: { '@type': 'Organization', name: 'Klever' },
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Fortaleza',
+    addressRegion: 'CE',
+    addressCountry: 'BR',
+  },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'University of Fortaleza (UNIFOR)' },
+  sameAs: socials.map((s) => s.url).filter((url) => url.startsWith('http')),
+};
 ---
 
 <Base locale={locale} route="/">
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(person)} />
   <div class="container hero">
     <p class="hero__greeting">{text.greeting}</p>
     <h1 class="hero__name">{site.name}</h1>
