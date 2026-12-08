@@ -1,10 +1,6 @@
 /**
- * ============================================================
- *  TEMA: mude cores, fonte e medidas do site inteiro aqui.
- *  Contraste: todas as combinações de texto abaixo passam no
- *  WCAG AA (4,5:1) sobre --color-bg. Se trocar uma cor, confira
- *  em https://webaim.org/resources/contrastchecker/
- * ============================================================
+ * Contraste: as combinações de texto abaixo passam no WCAG AA (4,5:1)
+ * sobre --color-bg. Se trocar uma cor, confira de novo.
  */
 :root {
   color-scheme: dark;

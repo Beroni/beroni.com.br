@@ -1,10 +1,6 @@
 /**
- * ============================================================
- *  PROJETOS: adicione, remova ou reordene os itens abaixo.
- *  Imagens: coloque o arquivo em public/projects/ e aponte `image`
- *  para '/projects/nome-do-arquivo.png'.
- *  Acessibilidade: `imageAlt` descreve o que aparece na imagem.
- * ============================================================
+ * Imagens ficam em public/projects/ (`image: '/projects/arquivo.png'`).
+ * `imageAlt` descreve o que aparece na imagem.
  */
 
 type Localized = { en: string; 'pt-br': string };
@@ -24,7 +20,7 @@ export type OssContribution = {
   description: Localized;
   mergedPrs: number;
   language: string;
-  /** Link para os seus PRs, ex.: https://github.com/dono/repo/pulls?q=author:seu-usuario */
+  /** Link para os seus PRs, ex.: https://github.com/dono/repo/pulls?q=author:usuario */
   url: string;
 };
 
