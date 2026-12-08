@@ -1,0 +1,50 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../config';
+import { locales, localizePath, t, defaultLocale, type Locale, type Route } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  route: Route;
+  /** Título da página; o nome do site é adicionado depois. */
+  title?: string;
+}
+
+const { locale, route, title } = Astro.props;
+const text = t(locale);
+const pageTitle = title ? `${title} | ${site.name}` : site.name;
+const localeCodes = Object.keys(locales) as Locale[];
+const canonical = new URL(localizePath(route, locale), Astro.site);
+---
+
+<!doctype html>
+<html lang={locales[locale].htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#121214" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={text.meta.description} />
+    <link rel="canonical" href={canonical} />
+    {localeCodes.map((code) => (
+      <link rel="alternate" hreflang={locales[code].htmlLang} href={new URL(localizePath(route, code), Astro.site)} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={new URL(localizePath(route, defaultLocale), Astro.site)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={text.meta.description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+  </head>
+  <body>
+    <a class="skip-link" href="#content">{text.a11y.skipToContent}</a>
+    <Header locale={locale} route={route} />
+    <main id="content" tabindex="-1">
+      <slot />
+    </main>
+    <Footer locale={locale} />
+  </body>
+</html>

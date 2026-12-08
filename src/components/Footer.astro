@@ -1,0 +1,74 @@
+---
+import { site, socials } from '../config';
+import { t, type Locale } from '../i18n';
+import SocialIcon from './SocialIcon.astro';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const text = t(locale);
+const visibleSocials = socials.filter((s) => s.url);
+---
+
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <p class="site-footer__copy">© {site.copyrightYear} {site.name}</p>
+    {visibleSocials.length > 0 && (
+      <nav aria-label={text.a11y.socialLinks}>
+        <ul class="socials">
+          {visibleSocials.map((s) => (
+            <li>
+              <a href={s.url} class="socials__link" aria-label={s.label} rel={s.url.startsWith('http') ? 'me noopener' : undefined}>
+                <SocialIcon icon={s.icon} />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )}
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .site-footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1.5rem;
+  }
+
+  .site-footer__copy {
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+  }
+
+  .socials {
+    display: flex;
+    gap: 0.25rem;
+    list-style: none;
+    padding: 0;
+    margin-right: -0.75rem;
+  }
+
+  .socials__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    color: var(--color-text-muted);
+    border-radius: 0.5rem;
+    transition: color 0.15s;
+  }
+
+  .socials__link:hover {
+    color: var(--color-accent-text);
+  }
+</style>
