@@ -6,7 +6,7 @@ import type { Dictionary } from './en';
  */
 export const ptBr: Dictionary = {
   meta: {
-    ogImageAlt: 'Beroni Magalhães, Blockchain Developer na Klever. Rust, Go e C#. Fortaleza, Brasil.',
+    ogImageAlt: 'Ilustração em aquarela de Beroni Magalhães, Blockchain Developer na Klever. Rust, Go e C#. Fortaleza, Brasil.',
     description: 'Blockchain Developer e Senior Software Engineer em Fortaleza, trabalhando com Rust, Go, React e TypeScript.',
   },
   a11y: {

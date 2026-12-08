@@ -4,7 +4,7 @@
  */
 export const en = {
   meta: {
-    ogImageAlt: 'Beroni Magalhães, Blockchain Developer at Klever. Rust, Go and C#. Fortaleza, Brazil.',
+    ogImageAlt: 'Watercolor illustration of Beroni Magalhães, Blockchain Developer at Klever. Rust, Go and C#. Fortaleza, Brazil.',
     description: 'Blockchain Developer & Senior Software Engineer from Fortaleza, Brazil, working with Rust, Go, React and TypeScript.',
   },
   a11y: {
