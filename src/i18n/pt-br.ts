@@ -70,6 +70,10 @@ export const ptBr: Dictionary = {
     ossIntro: 'Projetos mantidos por outras pessoas que eu ajudei a melhorar.',
     viewProject: 'Ver projeto',
     viewContributions: 'Ver contribuições',
+    galleryLabel: (name: string, n: number) => `${name}: ${n} imagens`,
+    imagePosition: (i: number, n: number) => `Imagem ${i} de ${n}`,
+    previousImage: 'Imagem anterior',
+    nextImage: 'Próxima imagem',
     prsMerged: (n: number) => `${n} pull request${n === 1 ? '' : 's'} aceito${n === 1 ? '' : 's'}`,
   },
 

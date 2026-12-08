@@ -1,0 +1,161 @@
+---
+import { Picture } from 'astro:assets';
+import type { projectImages } from '../data/project-images';
+import { t, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  name: string;
+  images: ReturnType<typeof projectImages>;
+}
+const { locale, name, images } = Astro.props;
+const text = t(locale).projects;
+const many = images.length > 1;
+---
+
+{images.length > 0 && (
+  <div
+    class:list={['gallery', { 'gallery--many': many }]}
+    style={many ? `--previous-label: "${text.previousImage}"; --next-label: "${text.nextImage}"` : undefined}
+  >
+    <div
+      class="gallery__track"
+      role={many ? 'region' : undefined}
+      aria-label={many ? text.galleryLabel(name, images.length) : undefined}
+      tabindex={many ? 0 : undefined}
+    >
+      {images.map(({ image, alt }, i) => (
+        <div class="gallery__slide" data-label={text.imagePosition(i + 1, images.length)}>
+          <Picture
+            src={image}
+            alt={alt[locale]}
+            formats={['avif']}
+            fallbackFormat="webp"
+            widths={[360, 570, 720, 1140]}
+            sizes="(max-width: 48rem) calc(100vw - 2.5rem), 570px"
+            loading="lazy"
+            decoding="async"
+            class="gallery__image"
+          />
+        </div>
+      ))}
+    </div>
+  </div>
+)}
+
+<style>
+  .gallery {
+    align-self: stretch;
+    min-width: 0;
+  }
+
+  /* A linha fina separa prints de fundo branco do papel */
+  .gallery :global(.gallery__image) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-media);
+  }
+
+  /* Várias imagens: faixa com encaixe; a próxima aparece pela borda */
+  .gallery--many .gallery__track {
+    display: flex;
+    gap: var(--space-3);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+  }
+
+  .gallery--many .gallery__slide {
+    flex: 0 0 88%;
+    scroll-snap-align: start;
+  }
+
+  .gallery--many .gallery__slide:last-child {
+    scroll-snap-align: end;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .gallery__track {
+      scroll-behavior: smooth;
+    }
+  }
+
+  /* Setas e marcadores só onde o navegador os desenha sozinho, sem JS */
+  @supports selector(::scroll-marker-group) {
+    .gallery--many {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      grid-template-areas:
+        'track track track'
+        'markers previous next';
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .gallery--many .gallery__track {
+      grid-area: track;
+      scrollbar-width: none;
+      scroll-marker-group: after;
+    }
+
+    .gallery--many .gallery__track::scroll-marker-group {
+      grid-area: markers;
+      align-self: center;
+      display: flex;
+      align-items: center;
+    }
+
+    /* Alvo de 24px com o ponto de 8px no centro */
+    .gallery--many .gallery__slide::scroll-marker {
+      content: '' / attr(data-label);
+      display: block;
+      width: 1.5rem;
+      height: 1.5rem;
+      background: radial-gradient(circle, var(--color-border-strong) 0.25rem, transparent 0.3rem);
+      cursor: pointer;
+    }
+
+    .gallery--many .gallery__slide::scroll-marker:target-current {
+      background: radial-gradient(circle, var(--color-accent) 0.3rem, transparent 0.35rem);
+    }
+
+    .gallery--many .gallery__track::scroll-button(*) {
+      width: 2.75rem;
+      height: 2.75rem;
+      border: 1px solid var(--color-border-strong);
+      border-radius: var(--radius-control);
+      background: transparent;
+      color: var(--color-text);
+      font: inherit;
+      font-size: var(--step-2);
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .gallery--many .gallery__track::scroll-button(*):disabled {
+      border-color: var(--color-border);
+      color: var(--color-border-strong);
+      cursor: default;
+    }
+
+    .gallery--many .gallery__track::scroll-button(left) {
+      content: '‹' / var(--previous-label);
+      grid-area: previous;
+    }
+
+    .gallery--many .gallery__track::scroll-button(right) {
+      content: '›' / var(--next-label);
+      grid-area: next;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .gallery__slide::scroll-marker {
+      border: 1px solid CanvasText;
+    }
+  }
+</style>

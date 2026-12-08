@@ -8,7 +8,8 @@ type Localized = { en: string; 'pt-br': string };
 export type PersonalProject = {
   name: string;
   description: Localized;
-  imageAlt?: Localized;
+  /** Um texto por imagem, na ordem dos arquivos. */
+  imageAlt?: Localized | Localized[];
   tags: string[];
   url: string;
 };
