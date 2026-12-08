@@ -11,7 +11,7 @@ const { locale } = Astro.props;
 const text = t(locale).projects;
 ---
 
-<Base locale={locale} route="/projects" title={text.title}>
+<Base locale={locale} route="/projects/" title={text.title}>
   <header class="container page-header">
     <h1 class="page-title">{text.title}</h1>
     <p class="lead">{text.intro}</p>
