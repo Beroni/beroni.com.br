@@ -68,6 +68,10 @@ export const en = {
     ossIntro: 'Projects maintained by others that I’ve helped improve.',
     viewProject: 'View project',
     viewContributions: 'View contributions',
+    galleryLabel: (name: string, n: number) => `${name}: ${n} images`,
+    imagePosition: (i: number, n: number) => `Image ${i} of ${n}`,
+    previousImage: 'Previous image',
+    nextImage: 'Next image',
     prsMerged: (n: number) => `${n} pull request${n === 1 ? '' : 's'} merged`,
   },
 
