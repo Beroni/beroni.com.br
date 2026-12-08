@@ -27,7 +27,6 @@ export const ptBr: Dictionary = {
 
   about: {
     title: 'Sobre',
-    eyebrow: 'Sobre',
     subtitle: 'Minha trajetória, o que eu uso no dia a dia e para onde quero ir.',
     whoTitle: 'Quem sou eu',
     who: [

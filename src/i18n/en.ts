@@ -25,7 +25,6 @@ export const en = {
 
   about: {
     title: 'About',
-    eyebrow: 'About',
     subtitle: 'My journey, the tools I use every day and where I want to go next.',
     whoTitle: 'Who I am',
     who: [
