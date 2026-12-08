@@ -17,6 +17,7 @@ export const en = {
 
   home: {
     title: 'Home',
+    metaTitle: 'Beroni Magalhães | Blockchain Developer',
     avatarAlt: 'Watercolor illustration of Beroni Magalhães',
     greeting: 'Hi, I’m',
     intro:
@@ -26,6 +27,8 @@ export const en = {
   },
 
   about: {
+    metaDescription:
+      'Beroni Magalhães’s path from UNIFOR to Tech Lead and Blockchain Developer at Klever: stack, experience and story.',
     title: 'About',
     subtitle: 'My journey, the tools I use every day and where I want to go next.',
     whoTitle: 'Who I am',
@@ -55,6 +58,8 @@ export const en = {
   },
 
   projects: {
+    metaDescription:
+      'bazel and open source work on klever-go by Beroni Magalhães.',
     title: 'Projects',
     intro: 'Things I’ve built on my own and open source projects I contribute to.',
     personalTitle: 'Personal projects',

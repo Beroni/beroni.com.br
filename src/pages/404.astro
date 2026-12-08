@@ -1,12 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
+import { site } from '../config';
 import { t } from '../i18n';
 
 const en = t('en').notFound;
 const pt = t('pt-br').notFound;
 ---
 
-<Base locale="en" route="/" title={en.title} noindex>
+<Base locale="en" route="/" title={`${en.title} | ${site.name}`} noindex>
   <div class="container page-header">
     <h1 class="page-title">{en.title}</h1>
     <p class="lead">{en.text}</p>
