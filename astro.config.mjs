@@ -1,10 +1,17 @@
 // @ts-check
+import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
 
 // https://docs.astro.build/en/reference/configuration-reference/
 export default defineConfig({
-  // Troque pelo domínio final (usado no sitemap, nas tags hreflang e no Open Graph).
+  // Base das URLs absolutas: sitemap, canonical, hreflang e Open Graph.
   site: 'https://beroni.com.br',
   trailingSlash: 'ignore',
   build: { format: 'directory' },
+  integrations: [
+    sitemap({
+      i18n: { defaultLocale: 'en', locales: { en: 'en', 'pt-br': 'pt-BR' } },
+      filter: (page) => !page.includes('/404'),
+    }),
+  ],
 });
