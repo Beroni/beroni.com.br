@@ -48,9 +48,7 @@ export const en = {
       'In 2020 I joined Klever as a Senior Software Engineer, working on a decentralized wallet and dApps on Ethereum, Tron and KleverChain. In 2021 I became Tech Lead and led the team behind the wallet’s browser extension, and since 2022 I’ve been a Blockchain Developer on the Klever Blockchain team.',
     ],
     openTitle: 'Open to',
-    open: [
-      '[The kind of opportunity you’re looking for: roles, freelance work, collaborations, talks.]',
-    ],
+    open: [],
     openCtaBefore: 'If it makes sense for what you’re building,',
     openCtaLink: 'get in touch',
   },

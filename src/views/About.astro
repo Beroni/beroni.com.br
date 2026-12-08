@@ -39,15 +39,23 @@ const contactUrl = socials.find((s) => s.icon === 'email')?.url || socials[0]?.u
     <section class="section" aria-labelledby="story">
       <h2 id="story" class="about__h2">{text.storyTitle}</h2>
       {text.story.map((p) => <p class="about__p">{p}</p>)}
+      {text.open.length === 0 && (
+        <p class="about__p">
+          {text.openCtaBefore} <a href={contactUrl}>{text.openCtaLink}</a>.
+        </p>
+      )}
     </section>
 
-    <section class="section" aria-labelledby="open">
-      <h2 id="open" class="about__h2">{text.openTitle}</h2>
-      {text.open.map((p) => <p class="about__p">{p}</p>)}
-      <p class="about__p">
-        {text.openCtaBefore} <a href={contactUrl}>{text.openCtaLink}</a>.
-      </p>
-    </section>
+    {text.open.length > 0 && (
+      <section class="section" aria-labelledby="open">
+        <h2 id="open" class="about__h2">{text.openTitle}</h2>
+        {text.open.map((p) => <p class="about__p">{p}</p>)}
+        <p class="about__p">
+          {text.openCtaBefore} <a href={contactUrl}>{text.openCtaLink}</a>.
+        </p>
+      </section>
+    )}
+
   </div>
 </Base>
 

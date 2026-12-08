@@ -50,9 +50,7 @@ export const ptBr: Dictionary = {
       'Em 2020 entrei na Klever como Senior Software Engineer, trabalhando numa carteira descentralizada e em dApps nas redes Ethereum, Tron e KleverChain. Em 2021 virei Líder Técnico e conduzi o time da extensão da carteira para navegador, e desde 2022 sou Blockchain Developer no time da Klever Blockchain.',
     ],
     openTitle: 'Aberto para',
-    open: [
-      '[O tipo de oportunidade que você procura: vagas, freelas, parcerias, palestras.]',
-    ],
+    open: [],
     openCtaBefore: 'Se fizer sentido para o que você está construindo,',
     openCtaLink: 'fale comigo',
   },
