@@ -1,6 +1,6 @@
 ---
 import { Picture } from 'astro:assets';
-import avatar from '../assets/avatar.jpg';
+import avatar from '../assets/avatar.png';
 import Base from '../layouts/Base.astro';
 import { site, socials } from '../config';
 import { localizePath, t, type Locale } from '../i18n';
@@ -43,9 +43,10 @@ const person = {
     <Picture
       src={avatar}
       alt={text.avatarAlt}
-      formats={['avif', 'webp']}
-      widths={[160, 320, 480, 704, 900]}
-      sizes="(max-width: 48rem) 160px, 352px"
+      formats={['avif']}
+      fallbackFormat="webp"
+      widths={[128, 256, 384, 704, 897]}
+      sizes="(max-width: 48rem) 128px, 352px"
       loading="eager"
       fetchpriority="high"
       decoding="sync"
@@ -63,14 +64,10 @@ const person = {
     padding-block: var(--space-9) var(--space-8);
   }
 
-  /* Recorte da cabeça ao peito; o papel branco fica, como uma gravura. */
+  /* Recorte com transparência: a borda da aquarela é a moldura. */
   .hero :global(.hero__avatar img) {
     width: 100%;
     height: auto;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-    object-position: 50% 20%;
-    border-radius: var(--radius-media);
   }
 
   .hero__greeting {
@@ -108,7 +105,7 @@ const person = {
 
     .hero :global(.hero__avatar) {
       order: -1;
-      width: 10rem;
+      width: 8rem;
     }
   }
 </style>

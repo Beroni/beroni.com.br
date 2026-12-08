@@ -3,30 +3,30 @@
  * sobre --color-bg. Se trocar uma cor, confira de novo.
  */
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  /* Fundo e superfícies */
-  --color-bg: #121214;
-  --color-border: #27272a;
-  --color-border-strong: #3f3f46;
+  /* Papel: off-white frio, puxado para o verde do Jade */
+  --color-bg: #f2f4f2;
+  --color-border: #d5dbd7;        /* linha fina decorativa */
+  --color-border-strong: #858e88; /* borda de botão e tag (3,05:1) */
 
-  /* Texto */
-  --color-text: #f4f4f5;        /* títulos e texto principal (17:1) */
-  --color-text-soft: #d4d4d8;   /* parágrafos (12,7:1) */
-  --color-text-muted: #a1a1aa;  /* texto de apoio (7,3:1) */
+  /* Tinta */
+  --color-text: #18201c;        /* títulos e texto principal (15,05:1) */
+  --color-text-soft: #3c4440;   /* parágrafos (9,08:1) */
+  --color-text-muted: #5a625e;  /* texto de apoio (5,68:1) */
 
   /* Acento (Jade): só em elementos interativos */
-  --color-accent: #2b7a5f;        /* botão: branco 5,18:1, contra o fundo 3,61:1 */
+  --color-accent: #2b7a5f;        /* botão: branco 5,18:1, contra o fundo 4,69:1 */
   --color-accent-hover: #236650;  /* branco 6,80:1 */
   --color-on-accent: #ffffff;
-  --color-accent-text: #6cc4a1;   /* links: 8,95:1 */
-  --color-focus: #6cc4a1;
+  --color-accent-text: #236650;   /* links: 6,15:1 */
+  --color-focus: #2b7a5f;         /* anel de foco: 4,69:1 */
 
   /* Tipografia */
   --font-sans: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-display: 'Bricolage Grotesque Variable', var(--font-sans);
-  --display-weight: 650;
-  --display-stretch: 92%;
+  --display-weight: 600;
+  --display-stretch: 100%;
   --display-tracking: -0.025em;
 
   /* Escala de 8 degraus; títulos fluidos entre 390 e 1440px */
