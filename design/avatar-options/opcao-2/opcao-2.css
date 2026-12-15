@@ -1,0 +1,30 @@
+/*
+ * Opção 2 · A aquarela vira detalhe.
+ * Sistema intacto (zinc, Bricolage 650/92%). Só muda onde a ilustração aparece.
+ */
+
+/* Hero só tipográfico: o nome ganha a largura toda */
+main .hero.hero { grid-template-columns: minmax(0, 1fr); }
+main .hero.hero .hero__name { max-width: none; }
+
+/* About: retrato redondo de 96px pendurado na margem, à esquerda de "Who I am" */
+main .section.section[aria-labelledby='who'] { position: relative; }
+.who__avatar {
+  position: absolute;
+  left: calc(-96px - var(--space-6));
+  top: calc(var(--space-7) - 0.25rem);
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+}
+
+/* Assinatura no rodapé: 32px, decorativa (alt vazio), ao lado do © */
+.site-footer__inner { justify-content: flex-start; }
+.signature { width: 32px; height: 32px; border-radius: 50%; flex: none; margin-right: calc(var(--space-3) * -1 + 0.25rem); }
+.site-footer__inner nav { margin-left: auto; }
+
+@media (max-width: 64rem) {
+  /* sem margem para pendurar: o retrato entra na linha do título */
+  main .section.section[aria-labelledby='who'] { padding-left: 0; }
+  .who__avatar { position: static; width: 72px; height: 72px; order: -1; }
+}

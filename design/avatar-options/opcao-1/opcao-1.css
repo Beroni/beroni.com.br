@@ -1,0 +1,48 @@
+/*
+ * Opção 1 · Abraçar a aquarela.
+ * Sobrescreve o CSS real do site (../site/) só no que muda. Ver ../README.md.
+ */
+
+/* Calor moderado: display mais largo e um pouco mais leve; cinzas do texto puxados
+   de zinc para stone (mesma luminância, matiz levemente quente). Fundo e Jade não mudam. */
+:root {
+  --display-weight: 600;      /* era 650 */
+  --display-stretch: 100%;    /* era 92%: as curvas da Bricolage abrem e conversam com o traço da aquarela */
+  --color-text-soft: #d6d3d1; /* era #d4d4d8 · 12,56:1 sobre #121214 */
+  --color-text-muted: #a8a29e;/* era #a1a1aa · 7,42:1 */
+}
+
+/* A figura recortada fica "de pé" sobre a linha que abre a próxima seção:
+   a borda irregular da aquarela é a moldura, não um retângulo. */
+.art { display: block; width: 100%; height: auto; }
+
+main .hero.hero {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+  align-items: end;
+  padding-bottom: 0;
+}
+main .hero.hero .hero__text { padding-bottom: var(--space-9); align-self: center; }
+main .hero.hero .art { margin-top: calc(var(--space-6) * -1); }
+
+/* About: mesma regra, figura menor apoiada na linha da primeira seção */
+.about__top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 11rem;
+  align-items: end;
+  gap: var(--space-6);
+  margin-bottom: calc(var(--space-7) * -1); /* anula o gap do flex para encostar na linha */
+}
+.about__top .about__header.about__header { padding-bottom: var(--space-7); }
+.art--about { width: 11rem; }
+
+@media (max-width: 48rem) {
+  main .hero.hero {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: var(--space-6);
+  }
+  main .hero.hero .hero__text { padding-bottom: var(--space-2); }
+  main .hero.hero .art { order: 0; width: 13rem; margin-top: 0; justify-self: end; }
+  .about__top { grid-template-columns: minmax(0, 1fr) 7.5rem; gap: var(--space-4); }
+  .about__top .about__header.about__header { padding-bottom: var(--space-5); }
+  .art--about { width: 7.5rem; }
+}

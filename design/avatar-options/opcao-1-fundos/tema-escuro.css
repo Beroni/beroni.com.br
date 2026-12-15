@@ -1,0 +1,16 @@
+/* Variação B · escuro suavizado. Contraste medido sobre --color-bg (#242623). */
+:root {
+  color-scheme: dark;
+  --color-bg: #242623;           /* carvão levemente esverdeado; #121214 → +L de 0,006 para 0,018 */
+  --color-surface: #2c2e2b;      /* 1,11:1 contra o fundo */
+  --color-border: #3a3d39;       /* hairline 1,38:1 */
+  --color-border-strong: #555a54;/* botão secundário 2,16:1 (decorativa: o rótulo identifica) */
+  --color-text: #f1f2ef;         /* 13,58:1 */
+  --color-text-soft: #d3d6d1;    /* 10,40:1 */
+  --color-text-muted: #a6aba5;   /* 6,53:1 (5,87:1 sobre surface) */
+  --color-accent: #2b7a5f;       /* botão: branco 5,18:1; contra o fundo 2,94:1 (o rótulo identifica o controle) */
+  --color-accent-hover: #236650; /* branco 6,80:1 */
+  --color-on-accent: #ffffff;
+  --color-accent-text: #6cc4a1;  /* links 7,30:1 */
+  --color-focus: #6cc4a1;        /* 7,30:1 */
+}

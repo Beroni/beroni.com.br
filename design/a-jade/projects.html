@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" data-dir="jade">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects | Beroni Magalhães · A · Jade + Bricolage Grotesque</title>
+  <meta name="description" content="bazel and open source work on klever-go by Beroni Magalhães.">
+  <link rel="stylesheet" href="../assets/base.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="wordmark" href="home.html">Beroni Magalhães</a>
+      <div class="site-header__nav">
+        <nav aria-label="Main">
+          <ul class="nav-list">
+            <li><a class="nav-link" href="home.html">Home</a></li>
+            <li><a class="nav-link" href="#">About</a></li>
+            <li><a class="nav-link" href="projects.html" aria-current="page">Projects</a></li>
+          </ul>
+        </nav>
+        <ul class="lang-switch" aria-label="Language">
+          <li><a class="lang-switch__link" href="#" lang="en" hreflang="en" aria-current="true"><span aria-hidden="true">EN</span><span class="sr-only">English</span></a></li>
+          <li><span class="lang-switch__sep" aria-hidden="true">/</span><a class="lang-switch__link" href="#" lang="pt-BR" hreflang="pt-BR"><span aria-hidden="true">PT</span><span class="sr-only">Português</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <header class="container page-header">
+      <h1 class="page-title">Projects</h1>
+      <p class="lead">Things I’ve built on my own and open source projects I contribute to.</p>
+    </header>
+
+    <section class="container group" aria-labelledby="personal">
+      <div class="group__head">
+        <h2 id="personal" class="group__title">Personal projects</h2>
+        <p class="group__intro">Things I designed and built from scratch.</p>
+      </div>
+      <ul>
+        <!-- TODO(content): print real do bazel (D3). Sem print, nenhuma caixa de mídia é renderizada. -->
+        <li class="entry">
+          <h3 class="entry__name">bazel</h3>
+          <div class="entry__body">
+            <p class="entry__text">Your team’s open pull requests in one place, reviewed by the AI agents you choose. A small web app that runs on your own machine.</p>
+            <ul class="tags" aria-label="Stack"><li>Go</li><li>GitHub CLI</li><li>AI agents</li></ul>
+            <a class="action" href="https://github.com/Beroni/bazel"><span>View project</span><span class="sr-only">: bazel</span><svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="container group" aria-labelledby="oss">
+      <div class="group__head">
+        <h2 id="oss" class="group__title">Open source contributions</h2>
+        <p class="group__intro">Projects maintained by others that I’ve helped improve.</p>
+      </div>
+      <ul>
+        <li class="entry">
+          <h3 class="entry__name"><span class="entry__owner">klever-io/</span>klever-go</h3>
+          <div class="entry__body">
+            <p class="entry__text">Official Go implementation of the Klever blockchain protocol. I work on protocol features, KApps and smart contract support for the node.</p>
+            <p class="entry__meta"><span class="stat"><svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><path d="M6 9v12"/></svg>20 pull requests merged</span><span>Go</span></p>
+            <a class="action" href="https://github.com/klever-io/klever-go/pulls?q=is%3Apr+author%3ABeroni+is%3Amerged"><span>View contributions</span><span class="sr-only">: klever-io/klever-go</span><svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="site-footer__copy">© 2026 Beroni Magalhães</p>
+      <nav aria-label="Social links">
+        <ul class="socials">
+          <li><a href="https://www.linkedin.com/in/beroni/" aria-label="LinkedIn" rel="me noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a></li>
+          <li><a href="https://github.com/Beroni" aria-label="GitHub" rel="me noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a></li>
+          <li><a href="mailto:beronimagalhaes@gmail.com" aria-label="Email"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

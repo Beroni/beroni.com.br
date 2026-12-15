@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opção 1 · dois fundos</title>
+<style>
+body{margin:0;padding:32px;background:#8a8f8b;color:#111;font:15px/1.5 system-ui,sans-serif}
+h1{font-size:22px;margin:0 0 4px} h2{font-size:17px;margin:0 0 4px} a{color:#111}
+.intro,.opt p{max-width:72ch;margin:0 0 8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:24px}
+.row{display:flex;gap:16px;align-items:flex-start;margin-top:16px}
+figure{margin:0} figcaption{font-size:12px;margin-bottom:4px}
+.f{overflow:hidden;box-shadow:0 0 0 1px #0003} .f iframe{border:0;transform-origin:0 0;display:block}
+.extra{margin-top:40px;padding-top:24px;border-top:1px solid #0003} .extra img{width:480px;height:auto;margin:8px 16px 0 0}
+@media (max-width:1200px){.grid{grid-template-columns:1fr}}
+</style></head><body>
+<h1>Opção 1 · duas variações de fundo</h1>
+<p class="intro">Painel em cinza médio neutro para não favorecer nenhum dos dois fundos. Base: HTML e CSS do build atual + opcao-1.css + o tema de cada variação. Especificação: README.md.</p>
+<div class="grid"><section class="opt"><h2>A · Papel claro (recomendada)</h2><p>Fundo #f2f4f2, tinta #18201c, links #236650. A aquarela volta ao papel: recorte com alfa, o papel some no fundo.</p><p class="links"><a href="a-claro/home.html">Home</a> · <a href="a-claro/about.html">About</a></p><div class="row"><figure><figcaption>Home · 1440</figcaption><div class="f" style="width:432px;height:330px"><iframe src="a-claro/home.html" width="1440" height="1100" style="transform:scale(0.3)" title="Home · 1440" loading="lazy"></iframe></div></figure><figure><figcaption>Home · 390</figcaption><div class="f" style="width:163px;height:462px"><iframe src="a-claro/home.html" width="390" height="1100" style="transform:scale(0.42)" title="Home · 390" loading="lazy"></iframe></div></figure></div><div class="row"><figure><figcaption>About · 1440</figcaption><div class="f" style="width:432px;height:330px"><iframe src="a-claro/about.html" width="1440" height="1100" style="transform:scale(0.3)" title="About · 1440" loading="lazy"></iframe></div></figure><figure><figcaption>About · 390</figcaption><div class="f" style="width:163px;height:462px"><iframe src="a-claro/about.html" width="390" height="1100" style="transform:scale(0.42)" title="About · 390" loading="lazy"></iframe></div></figure></div></section><section class="opt"><h2>B · Escuro suavizado</h2><p>Fundo #242623 (carvão esverdeado), texto #f1f2ef, links #6cc4a1. Mesmo recorte.</p><p class="links"><a href="b-escuro/home.html">Home</a> · <a href="b-escuro/about.html">About</a></p><div class="row"><figure><figcaption>Home · 1440</figcaption><div class="f" style="width:432px;height:330px"><iframe src="b-escuro/home.html" width="1440" height="1100" style="transform:scale(0.3)" title="Home · 1440" loading="lazy"></iframe></div></figure><figure><figcaption>Home · 390</figcaption><div class="f" style="width:163px;height:462px"><iframe src="b-escuro/home.html" width="390" height="1100" style="transform:scale(0.42)" title="Home · 390" loading="lazy"></iframe></div></figure></div><div class="row"><figure><figcaption>About · 1440</figcaption><div class="f" style="width:432px;height:330px"><iframe src="b-escuro/about.html" width="1440" height="1100" style="transform:scale(0.3)" title="About · 1440" loading="lazy"></iframe></div></figure><figure><figcaption>About · 390</figcaption><div class="f" style="width:163px;height:462px"><iframe src="b-escuro/about.html" width="390" height="1100" style="transform:scale(0.42)" title="About · 390" loading="lazy"></iframe></div></figure></div></section></div>
+<section class="extra"><h2>Automático (A por padrão, B com prefers-color-scheme: dark)</h2>
+<p class="intro"><a href="auto/home.html">auto/home.html</a> · <a href="auto/about.html">auto/about.html</a>: mude o tema do sistema para ver a troca. Zero JS.</p>
+<h2>og:image (variação A)</h2><img src="export/og-en.png" alt="og:image em inglês"><img src="export/og-pt-br.png" alt="og:image em português"></section>
+</body></html>

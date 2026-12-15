@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avatar · duas direções</title>
+<style>
+body{margin:0;padding:32px;background:#0c0c0d;color:#e4e4e7;font:15px/1.5 system-ui,sans-serif}
+h1{font-size:22px;margin:0 0 4px} h2{font-size:17px;margin:0 0 4px} a{color:#e4e4e7}
+.intro{max-width:72ch;color:#a1a1aa}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:24px}
+.opt p{margin:0 0 8px;max-width:60ch;color:#a1a1aa} .opt .links{color:#e4e4e7}
+.row{display:flex;gap:16px;align-items:flex-start;margin-top:16px}
+figure{margin:0} figcaption{font-size:12px;color:#a1a1aa;margin-bottom:4px}
+.f{overflow:hidden;border:1px solid #27272a} .f iframe{border:0;transform-origin:0 0;display:block}
+.tests{margin-top:48px;padding-top:24px;border-top:1px solid #27272a} .tests img{max-width:100%;height:auto;display:block;margin-top:8px}
+@media (max-width:1200px){.grid{grid-template-columns:1fr}}
+</style></head><body>
+<h1>Avatar em aquarela · duas direções</h1>
+<p class="intro">Protótipos estáticos sobre o HTML e o CSS reais do build atual (textos “Lorem ipsum” são os placeholders que estão hoje em src/i18n, pendentes da Fase 3). Especificação e decisão: README.md nesta pasta.</p>
+<div class="grid"><section class="opt"><h2>Opção 1 · Abraçar a aquarela</h2><p>Fundo branco removido por recorte; a figura fica de pé sobre a linha da seção seguinte. Display mais largo e leve (600 / 100%), cinzas de texto em stone.</p><p class="links"><a href="opcao-1/home.html">Home</a> · <a href="opcao-1/about.html">About</a></p><div class="row"><figure><figcaption>Home · 1440</figcaption><div class="f" style="width:432px;height:330px"><iframe src="opcao-1/home.html" width="1440" height="1100" style="transform:scale(0.3)" title="Home · 1440" loading="lazy"></iframe></div></figure><figure><figcaption>Home · 390</figcaption><div class="f" style="width:164px;height:462px"><iframe src="opcao-1/home.html" width="390" height="1100" style="transform:scale(0.42)" title="Home · 390" loading="lazy"></iframe></div></figure></div><div class="row"><figure><figcaption>About · 1440</figcaption><div class="f" style="width:432px;height:330px"><iframe src="opcao-1/about.html" width="1440" height="1100" style="transform:scale(0.3)" title="About · 1440" loading="lazy"></iframe></div></figure><figure><figcaption>About · 390</figcaption><div class="f" style="width:164px;height:462px"><iframe src="opcao-1/about.html" width="390" height="1100" style="transform:scale(0.42)" title="About · 390" loading="lazy"></iframe></div></figure></div></section><section class="opt"><h2>Opção 2 · A aquarela vira detalhe</h2><p>Hero só tipográfico. Retrato redondo de 96 px ao lado de “Who I am” e assinatura de 32 px no rodapé. Sistema intacto.</p><p class="links"><a href="opcao-2/home.html">Home</a> · <a href="opcao-2/about.html">About</a></p><div class="row"><figure><figcaption>Home · 1440</figcaption><div class="f" style="width:432px;height:330px"><iframe src="opcao-2/home.html" width="1440" height="1100" style="transform:scale(0.3)" title="Home · 1440" loading="lazy"></iframe></div></figure><figure><figcaption>Home · 390</figcaption><div class="f" style="width:164px;height:462px"><iframe src="opcao-2/home.html" width="390" height="1100" style="transform:scale(0.42)" title="Home · 390" loading="lazy"></iframe></div></figure></div><div class="row"><figure><figcaption>About · 1440</figcaption><div class="f" style="width:432px;height:330px"><iframe src="opcao-2/about.html" width="1440" height="1100" style="transform:scale(0.3)" title="About · 1440" loading="lazy"></iframe></div></figure><figure><figcaption>About · 390</figcaption><div class="f" style="width:164px;height:462px"><iframe src="opcao-2/about.html" width="390" height="1100" style="transform:scale(0.42)" title="About · 390" loading="lazy"></iframe></div></figure></div></section></div>
+<section class="tests"><h2>Teste do fundo (Opção 1)</h2>
+<p class="intro">Da esquerda para a direita: (a) recorte sobre #121214, escolhido; (b) papel em tom próprio: sálvia #cdd4ce, pedra #d6d4ce, e tons médios #8e938f, #9a958d, #a7aca8 e #b9bbb6.</p>
+<img src="assets/teste-fundo.png" alt="Comparação do recorte sobre o fundo escuro com versões em papel de tons claros e médios">
+</section>
+</body></html>
