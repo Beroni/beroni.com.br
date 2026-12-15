@@ -1,0 +1,16 @@
+/* Variação A · tema claro de papel. Contraste medido sobre --color-bg (#f2f4f2). */
+:root {
+  color-scheme: light;
+  --color-bg: #f2f4f2;           /* off-white frio, puxado para o verde do Jade (não é creme) */
+  --color-surface: #e9ede9;      /* superfície recuada, se precisar; texto principal 14,07:1 */
+  --color-border: #d5dbd7;       /* hairline decorativa 1,27:1 */
+  --color-border-strong: #858e88;/* borda do botão secundário 3,05:1 */
+  --color-text: #18201c;         /* tinta quase preta, esverdeada · 15,05:1 */
+  --color-text-soft: #3c4440;    /* parágrafos · 9,08:1 */
+  --color-text-muted: #5a625e;   /* apoio · 5,68:1 (5,27:1 sobre surface) */
+  --color-accent: #2b7a5f;       /* botão: branco 5,18:1; contra o fundo 4,69:1 */
+  --color-accent-hover: #236650; /* branco 6,80:1 */
+  --color-on-accent: #ffffff;
+  --color-accent-text: #236650;  /* links: 6,15:1 (#2b7a5f daria só 4,69:1, no limite) */
+  --color-focus: #2b7a5f;        /* anel de foco 4,69:1 */
+}
