@@ -45,6 +45,8 @@ export const en = {
       { label: 'Education', value: 'Computer Engineering, University of Fortaleza (UNIFOR)' },
       { label: 'Languages', value: 'Portuguese (native) / English (professional)' },
     ],
+    resumeLink: 'Résumé (PDF)',
+    resumeUrl: '/beroni-magalhaes-resume.pdf',
     storyTitle: 'My story',
     story: [
       'I started studying Computer Engineering at the University of Fortaleza (UNIFOR) in 2017. A year later I joined the university as a software engineering intern, building internal systems end to end: an automated parking system that uses computer vision (YOLO and OpenCV) to recognize license plates, and a web app to manage the lab’s equipment. In 2019 I also built an Android app that connects blood donors in Ceará to Hemoce, and interactive kiosks for a museum at IFCE.',

@@ -47,6 +47,8 @@ export const ptBr: Dictionary = {
       { label: 'Formação', value: 'Engenharia de Computação, Universidade de Fortaleza (UNIFOR)' },
       { label: 'Idiomas', value: 'Português (nativo) / Inglês (profissional)' },
     ],
+    resumeLink: 'Currículo (PDF)',
+    resumeUrl: '/beroni-magalhaes-curriculo.pdf',
     storyTitle: 'Minha história',
     story: [
       'Comecei Engenharia de Computação na Universidade de Fortaleza (UNIFOR) em 2017. Um ano depois entrei como estagiário de engenharia de software na própria universidade, construindo sistemas internos de ponta a ponta: um estacionamento automatizado que usa visão computacional (YOLO e OpenCV) para reconhecer placas e uma aplicação web para gerenciar os equipamentos do laboratório. Em 2019 também desenvolvi um app Android que conecta doadores de sangue do Ceará ao Hemoce e experimentos interativos para totens de um museu no IFCE.',
