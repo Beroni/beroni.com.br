@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { site, socials } from '../config';
 import { t, type Locale } from '../i18n';
+import Icon from '../components/Icon.astro';
 
 interface Props {
   locale: Locale;
@@ -33,6 +34,10 @@ const contactUrl = socials.find((s) => s.icon === 'email')?.url || socials[0]?.u
           </div>
         ))}
       </dl>
+      <a class="action about__resume" href={text.resumeUrl} type="application/pdf">
+        <span>{text.resumeLink}</span>
+        <Icon name="arrow-up-right" />
+      </a>
     </section>
 
     <section class="section" aria-labelledby="story">
@@ -119,5 +124,9 @@ const contactUrl = socials.find((s) => s.icon === 'email')?.url || socials[0]?.u
 
   .glance dd {
     line-height: 1.5;
+  }
+
+  .about__resume {
+    align-self: flex-start;
   }
 </style>

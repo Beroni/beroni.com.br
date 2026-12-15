@@ -170,37 +170,6 @@ const text = t(locale).projects;
     color: var(--color-text-soft);
   }
 
-  .action {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    min-height: 2.75rem;
-    font-weight: 550;
-    text-decoration: none;
-  }
-
-  .action span:not(.sr-only) {
-    text-decoration: underline;
-    text-decoration-color: transparent;
-    text-underline-offset: 0.3em;
-    transition: text-decoration-color 150ms var(--ease);
-  }
-
-  .action:hover span:not(.sr-only) {
-    text-decoration-color: currentColor;
-  }
-
-  /* O ícone vem de outro componente, fora do escopo deste estilo */
-  .action :global(.icon) {
-    transition: transform 150ms var(--ease);
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .action:hover :global(.icon) {
-      transform: translate(2px, -2px);
-    }
-  }
-
   @media (max-width: 48rem) {
     .group__head,
     .entry {
