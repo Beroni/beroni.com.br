@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import displayFont from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-standard-normal.woff2?url';
 import bodyFont from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import { structuredData } from '../seo';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../config';
@@ -42,6 +43,11 @@ const ogLocales: Record<Locale, string> = { en: 'en_US', 'pt-br': 'pt_BR' };
       <meta name="robots" content="noindex" />
     ) : (
       <>
+        <meta name="robots" content="max-image-preview:large" />
+        <meta name="author" content={site.name} />
+        <script type="application/ld+json" is:inline set:html={JSON.stringify(
+          structuredData(canonical, route, locale, pageTitle, description)
+        ).replace(/</g, '\\u003c')} />
         <link rel="canonical" href={canonical} />
         {localeCodes.map((code) => (
           <link rel="alternate" hreflang={locales[code].htmlLang} href={new URL(localizePath(route, code), Astro.site)} />

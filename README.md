@@ -8,6 +8,7 @@ Portfólio de Beroni Magalhães: site estático em [Astro](https://astro.build),
 npm install
 npm run dev      # http://localhost:4321
 npm run build    # gera o site em dist/
+npm run check:seo  # valida as páginas geradas, o sitemap e o llms.txt após o build
 npm run preview  # serve o build localmente
 ```
 
@@ -22,7 +23,7 @@ npm run preview  # serve o build localmente
 
 ```bash
 npx wrangler login   # apenas na primeira vez
-npm run deploy       # build, checagem de texto provisório e publicação
+npm run deploy       # build, checagem de conteúdo e SEO e publicação
 ```
 
 `wrangler.jsonc` serve `dist/` como arquivos estáticos e usa `404.html` para rotas inexistentes.
