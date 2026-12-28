@@ -1,8 +1,6 @@
 export const site = {
-  /** Nome completo: <title>, metadados, JSON-LD e rodapé. */
-  name: 'Beroni Magalhães',
-  /** Nome curto mostrado na interface (cabeçalho e títulos das páginas). */
-  displayName: 'Beroni',
+  /** Nome público: <title>, metadados, JSON-LD e rodapé. */
+  name: 'Beroni',
   /** Ano mostrado no © do rodapé. */
   copyrightYear: new Date().getFullYear(),
 };

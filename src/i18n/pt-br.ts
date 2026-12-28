@@ -6,8 +6,8 @@ import type { Dictionary } from './en';
  */
 export const ptBr: Dictionary = {
   meta: {
-    ogImageAlt: 'Ilustração em aquarela de Beroni Magalhães, Blockchain Developer na Klever. Rust, Go e C#. Fortaleza, Brasil.',
-    description: 'Blockchain Developer e Senior Software Engineer em Fortaleza, trabalhando com Rust, Go, React e TypeScript.',
+    ogImageAlt: 'Ilustração em aquarela de Beroni, Blockchain Developer na Klever. Rust, Go e C#. Fortaleza, Brasil.',
+    description: 'Beroni é desenvolvedor blockchain na Klever, em Fortaleza. Trabalha com contratos inteligentes e SDKs em Rust, Go e C#.',
   },
   a11y: {
     skipToContent: 'Pular para o conteúdo',
@@ -19,41 +19,42 @@ export const ptBr: Dictionary = {
 
   home: {
     title: 'Início',
-    metaTitle: 'Beroni Magalhães | Blockchain Developer na Klever',
-    avatarAlt: 'Ilustração em aquarela de Beroni Magalhães',
+    metaTitle: 'Beroni | Desenvolvedor Blockchain na Klever',
+    avatarAlt: 'Ilustração em aquarela de Beroni',
     greeting: 'Olá, eu sou',
     intro:
-      'Blockchain Developer e Senior Software Engineer em Fortaleza. Trabalho na Klever Blockchain, construindo smart contracts, SDKs e produtos que conectam a infraestrutura blockchain a usuários reais.',
+      'Sou desenvolvedor blockchain e especialista em IA em Fortaleza, Ceará. Desenvolvo contratos inteligentes, SDKs e produtos para quem usa a Klever Blockchain. Também uso IA para otimizar meu trabalho no dia a dia.',
     ctaProjects: 'Ver projetos',
     ctaAbout: 'Sobre mim',
   },
 
   about: {
+    metaTitle: 'Beroni | Engenheiro de blockchain e especialista em IA',
     metaDescription:
-      'A trajetória de Beroni Magalhães, da UNIFOR a Líder Técnico e Blockchain Developer na Klever: stack, experiência e história.',
+      'Conheça os projetos de Beroni em blockchain e inteligência artificial, dos contratos inteligentes em Rust e Solidity aos agentes de IA para revisão de código.',
     title: 'Sobre',
-    subtitle: 'Minha trajetória, o que eu uso no dia a dia e para onde quero ir.',
+    subtitle: 'Do ensino de cálculo à construção de uma blockchain.',
     whoTitle: 'Quem sou eu',
     who: [
-      'Sou desenvolvedor blockchain e full stack em Fortaleza, com mais de 5 anos de experiência em Web3 e em produtos em produção. Hoje trabalho na Klever como Blockchain Developer, ajudando a evoluir a Klever Blockchain: smart contracts, KApps, indexação e visualização de dados on-chain, SDKs em Rust, Go e C# e projetos Web3 para parceiros.',
-      'Também já liderei um time como Líder Técnico, tomando decisões de arquitetura, e tenho uma base forte em full stack, com Go, Rust, React e TypeScript. Gosto de desafios técnicos, sistemas distribuídos e soluções que conectam infraestrutura blockchain a produtos reais.',
+      'Sou engenheiro de blockchain e especialista em inteligência artificial. Tenho 6 anos de experiência no desenvolvimento de soluções para diferentes redes.',
+      'Trabalhei com Bitcoin e desenvolvi aplicativos descentralizados (dApps) para Ethereum, Solana, Tron e Klever Blockchain. Também desenvolvo contratos inteligentes em Rust e Solidity.',
+      'Na Klever, liderei as equipes responsáveis pela extensão da carteira para navegadores. Com a extensão, os usuários podem conectar a carteira a dApps diretamente no navegador.',
     ],
     glanceTitle: 'Panorama rápido',
     glance: [
       { label: 'Base', value: 'Fortaleza, Ceará, Brasil' },
-      { label: 'Hoje', value: 'Blockchain Developer na Klever' },
-      { label: 'Experiência', value: 'Software desde 2018 / Web3 desde 2020' },
+      { label: 'Experiência', value: 'Software desde 2018 | Web3 desde 2020' },
       { label: 'Stack principal', value: 'Rust, Go, C#, React e TypeScript' },
-      { label: 'Formação', value: 'Engenharia de Computação, Universidade de Fortaleza (UNIFOR)' },
-      { label: 'Idiomas', value: 'Português (nativo) / Inglês (profissional)' },
+      { label: 'Idiomas', value: 'Português (nativo) | Inglês (profissional)' },
     ],
     resumeLink: 'Currículo (PDF)',
     resumeUrl: '/beroni-magalhaes-curriculo.pdf',
     storyTitle: 'Minha história',
     story: [
-      'Comecei Engenharia de Computação na Universidade de Fortaleza (UNIFOR) em 2017. Um ano depois entrei como estagiário de engenharia de software na própria universidade, construindo sistemas internos de ponta a ponta: um estacionamento automatizado que usa visão computacional (YOLO e OpenCV) para reconhecer placas e uma aplicação web para gerenciar os equipamentos do laboratório. Em 2019 também desenvolvi um app Android que conecta doadores de sangue do Ceará ao Hemoce e experimentos interativos para totens de um museu no IFCE.',
-      'Entre 2019 e 2020 trabalhei como desenvolvedor full stack na Hubtec e como engenheiro de software na FortBrasil, com Node.js, Django, React e React Native.',
-      'Em 2020 entrei na Klever como Senior Software Engineer, trabalhando numa carteira descentralizada e em dApps nas redes Ethereum, Tron e KleverChain. Em 2021 virei Líder Técnico e conduzi o time da extensão da carteira para navegador, e desde 2022 sou Blockchain Developer no time da Klever Blockchain.',
+      'Comecei a cursar Engenharia Elétrica na Universidade de Fortaleza (Unifor). Em 2017, mudei para Engenharia de Computação na mesma universidade. No ano seguinte, fiz estágio na Unifor e trabalhei com internet das coisas (IoT), automação e visão computacional. Em um dos projetos, usei YOLO e OpenCV para reconhecer placas de veículos e automatizar o acesso ao estacionamento.',
+      'Em 2019, ajudei a desenvolver o aplicativo do Hemoce para doadores de sangue do Ceará. No Instituto Federal do Ceará (IFCE), criei experimentos interativos para os totens do Museu da Genealogia do Ceará.',
+      'Em 2020, entrei no setor financeiro e ajudei a implementar funcionalidades de pagamento na FortBrasil.',
+      'Ainda em 2020, entrei na Klever como engenheiro de blockchain. Comecei integrando novas moedas à carteira e desenvolvendo dApps. Em 2021, assumi a liderança técnica da extensão para Chrome e, em 2022, passei a trabalhar diretamente no protocolo da Klever Blockchain.',
     ],
     openTitle: 'Aberto para',
     open: [],
@@ -62,10 +63,10 @@ export const ptBr: Dictionary = {
   },
 
   projects: {
-    metaDescription:
-      'bazel e contribuições open source no klever-go, por Beroni Magalhães.',
+    metaTitle: 'Projetos em Go e contribuições open source | Beroni',
+    metaDescription: 'Conheça o bazel, ferramenta local de revisão de código com IA no GitHub, e as contribuições de Beroni ao klever-go, protocolo da Klever Blockchain em Go.',
     title: 'Projetos',
-    intro: 'Coisas que construí por conta própria e projetos open source em que contribuo.',
+    intro: 'Desenvolvo ferramentas em Go para revisar pull requests com agentes de IA e contribuo para o protocolo da Klever Blockchain.',
     personalTitle: 'Projetos pessoais',
     personalIntro: 'Coisas que eu idealizei e construí do zero.',
     ossTitle: 'Contribuições open source',

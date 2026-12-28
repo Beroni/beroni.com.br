@@ -1,0 +1,51 @@
+---
+import { Image } from 'astro:assets';
+import lost from '../assets/lost.png';
+import Base from '../layouts/Base.astro';
+import { site } from '../config';
+import { localizePath, t, type Locale } from '../i18n';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const { notFound: text, home } = t(locale);
+---
+
+<Base locale={locale} route="/" title={`404 · ${text.title} | ${site.name}`} description={text.text} noindex>
+  <div class="container lost">
+    <div class="map" aria-hidden="true">
+      <span>4</span>
+      <Image src={lost} alt="" widths={[160, 240, 320, 480]} sizes="(max-width: 540px) 40vw, 216px"
+        format="webp" loading="eager" fetchpriority="high" />
+      <span>4</span>
+    </div>
+    <h1><span class="sr-only">404 · </span>{text.title}</h1>
+    <p>{text.text}</p>
+    <div class="actions">
+      <a class="btn btn--primary" href={localizePath('/', locale)}>
+        <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+        {text.back}
+      </a>
+      <a class="btn btn--quiet" href={localizePath('/projects/', locale)}>{home.ctaProjects}</a>
+    </div>
+  </div>
+</Base>
+
+<style>
+  :global(main:has(.lost)) { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; }
+  .lost { text-align: center; padding-block: clamp(3rem, 8vh, 6rem); }
+  .map {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: min(100%, 31rem);
+    margin: 0 auto var(--space-5);
+    container-type: inline-size;
+  }
+  .map span { font: 650 38cqi/1 var(--font-display); }
+  .map img { width: 44%; height: auto; }
+  h1 { font-size: var(--step-4); }
+  p { margin: var(--space-3) auto 0; color: var(--color-text-muted); max-width: 42ch; }
+  .actions .btn { justify-content: center; gap: var(--space-2); }
+  @media (max-width: 28rem) { .btn { width: 100%; } }
+  .actions { display: flex; justify-content: center; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
+</style>
