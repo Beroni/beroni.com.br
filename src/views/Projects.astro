@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import ProjectGallery from '../components/ProjectGallery.astro';
-import { site } from '../config';
 import { personalProjects, ossContributions } from '../data/projects';
 import { projectImages } from '../data/project-images';
 import { t, type Locale } from '../i18n';
@@ -14,7 +13,7 @@ const { locale } = Astro.props;
 const text = t(locale).projects;
 ---
 
-<Base locale={locale} route="/projects/" title={`${text.title} | ${site.name}`} description={text.metaDescription}>
+<Base locale={locale} route="/projects/" title={text.metaTitle} description={text.metaDescription}>
   <header class="container page-header">
     <h1 class="page-title">{text.title}</h1>
     <p class="lead">{text.intro}</p>
