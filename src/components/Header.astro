@@ -4,12 +4,12 @@ import { locales, localizePath, t, type Locale, type Route } from '../i18n';
 
 interface Props {
   locale: Locale;
-  route: Route;
+  route?: Route;
 }
 const { locale, route } = Astro.props;
 const text = t(locale);
 
-const links: { route: Route; label: string }[] = [
+const links: { route?: Route; label: string }[] = [
   { route: '/', label: text.nav.home },
   { route: '/about/', label: text.nav.about },
   { route: '/projects/', label: text.nav.projects },
@@ -42,7 +42,7 @@ const localeEntries = Object.entries(locales) as [Locale, (typeof locales)[Local
           <li>
             {i > 0 && <span class="lang-switch__sep" aria-hidden="true">/</span>}
             <a
-              href={localizePath(route, code)}
+              href={localizePath(route ?? "/", code)}
               lang={info.htmlLang}
               hreflang={info.htmlLang}
               class="lang-switch__link"

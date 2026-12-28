@@ -68,7 +68,7 @@ const ogLocales: Record<Locale, string> = { en: 'en_US', 'pt-br': 'pt_BR' };
   </head>
   <body>
     <a class="skip-link" href="#content">{text.a11y.skipToContent}</a>
-    <Header locale={locale} route={route} />
+    <Header locale={locale} route={noindex ? undefined : route} />
     <main id="content" tabindex="-1">
       <slot />
     </main>

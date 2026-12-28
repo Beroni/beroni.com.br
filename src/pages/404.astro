@@ -1,23 +1,4 @@
 ---
-import Base from '../layouts/Base.astro';
-import { site } from '../config';
-import { t } from '../i18n';
-
-const en = t('en').notFound;
-const pt = t('pt-br').notFound;
+import NotFound from '../views/NotFound.astro';
 ---
-
-<Base locale="en" route="/" title={`${en.title} | ${site.name}`} noindex>
-  <div class="container page-header">
-    <h1 class="page-title">{en.title}</h1>
-    <p class="lead">{en.text}</p>
-    <p lang="pt-BR" class="lead">{pt.text}</p>
-    <p class="back"><a class="btn btn--primary" href="/">{en.back}</a></p>
-  </div>
-</Base>
-
-<style>
-  .back {
-    margin-top: var(--space-6);
-  }
-</style>
+<NotFound locale="en" />
